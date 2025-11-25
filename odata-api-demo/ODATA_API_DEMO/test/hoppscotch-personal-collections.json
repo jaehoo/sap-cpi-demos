@@ -1,0 +1,783 @@
+[
+  {
+    "v": 10,
+    "name": "ODATA_API_DEMO",
+    "requests": [
+      {
+        "v": "16",
+        "name": "FETCH CSRF",
+        "method": "GET",
+        "endpoint": "<<baseURL>>",
+        "params": [],
+        "headers": [
+          {
+            "key": "X-CSRF-token",
+            "value": "Fetch",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mi8df302_e16e7608-543a-4f2a-80a8-1e39d8385bf1"
+      },
+      {
+        "v": "16",
+        "name": "TOKEN request",
+        "method": "GET",
+        "endpoint": "https://<<AUTH_TOKEN_URL>>/oauth/token",
+        "params": [
+          {
+            "key": "client_id",
+            "value": "<<CLIENT_ID>>",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "client_secret",
+            "value": "<<CLIENT_SECRET>>",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "grant_type",
+            "value": "client_credentials",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "Fetch",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "none",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {}
+      },
+      {
+        "v": "16",
+        "name": "QUERY top",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/ProductSet",
+        "params": [
+          {
+            "key": "$select",
+            "value": "ID,Name,Price",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$top",
+            "value": "10",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {}
+      },
+      {
+        "v": "16",
+        "name": "QUERY expand",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/ProductSet",
+        "params": [
+          {
+            "key": "$top",
+            "value": "1",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$select",
+            "value": "ID,Name,Price,Supplier",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$filter",
+            "value": "ID eq 7",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$expand",
+            "value": "Supplier",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mi6qz2bl_dc9f9119-c227-486c-842f-6dd1c1a2659f"
+      },
+      {
+        "v": "16",
+        "name": "QUERY filter",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/ProductSet?",
+        "params": [
+          {
+            "key": "$filter",
+            "value": "ID eq 1",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {}
+      },
+      {
+        "v": "16",
+        "name": "QUERY orderby",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/ProductSet",
+        "params": [
+          {
+            "key": "$top",
+            "value": "10",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$orderby",
+            "value": "Price desc",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmfzf51_7ec3ebab-bc1a-4e1b-805c-fac082905f40"
+      },
+      {
+        "v": "16",
+        "name": "CREATE ProductSet",
+        "method": "POST",
+        "endpoint": "<<baseURL>>/ProductSet",
+        "params": [],
+        "headers": [
+          {
+            "key": "x-csrf-token",
+            "value": "zEXKFPuejmKTZIGgjsTcXOohlsTgkpRR",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "Cookie",
+            "value": "JSESSIONID=A1706B87416D60305CAC5B0E60F020B2; Path=/gw; HttpOnly",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": "application/json",
+          "body": "{\n  \"ID\": 156,\n  \"Name\": \"New Test Product\",\n  \"Description\": \"Dummy product description\",\n  \"ReleaseDate\": \"2025-10-11T00:00:00\",\n  \"DiscontinuedDate\": null,\n  \"Rating\": 5,\n  \"Price\": \"199.99\"\n}"
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmk2m4q_6a5e8d87-0197-4b71-b7fd-01a7dd5f8ce1"
+      },
+      {
+        "v": "16",
+        "name": "READ ProductSet",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/ProductSet(6)",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmuh9yj_c19df5f1-86a7-4a40-bce4-b9c4bc8359ea"
+      },
+      {
+        "v": "16",
+        "name": "READ SupplierSet",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/SupplierSet(1)",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmuh9yj_c19df5f1-86a7-4a40-bce4-b9c4bc8359ea"
+      },
+      {
+        "v": "16",
+        "name": "READ ProductSet/Supplier",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/ProductSet(1)/Supplier",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {}
+      },
+      {
+        "v": "16",
+        "name": "UPDATE ProductSet",
+        "method": "PUT",
+        "endpoint": "<<baseURL>>/ProductSet(154)",
+        "params": [],
+        "headers": [
+          {
+            "key": "x-csrf-token",
+            "value": "EOdl43BQITeDRPjElvr1TN5HtMFyoOue",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "Cookie",
+            "value": "JSESSIONID=76CCA1D433E2CC4F1BC31EB5993F6F0E; Path=/gw; HttpOnly",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": "application/json",
+          "body": "    {\n      \"ID\": 154,\n      \"Name\": \"----NEW PRODUCT NAME1-----\",\n      \"Description\": \"Descripción del nuevo producto\",\n      \"ReleaseDate\": \"2025-10-03T00:00:00\",\n      \"DiscontinuedDate\": null,\n      \"Rating\": 5,\n      \"Price\": \"199.99\"\n    }\n\n"
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mhmublno_e568a21e-292e-431a-80c1-c0247b481785"
+      },
+      {
+        "v": "16",
+        "name": "DELETE ProductSet",
+        "method": "DELETE",
+        "endpoint": "<<baseURL>>/ProductSet(155)",
+        "params": [],
+        "headers": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "XRystA12VEewAN8Dvnjzn-eyrkXl0RQS",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "Cookie",
+            "value": "JSESSIONID=127132B2D27BF80443285B56C2EFF8FF; Path=/gw; HttpOnly",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mho2cgyn_01904355-cee9-4c09-a599-be124601796e"
+      },
+      {
+        "v": "16",
+        "name": "FUNC CalculateDiscount",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/CalculateDiscount",
+        "params": [
+          {
+            "key": "ProductID",
+            "value": "1",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "Quantity",
+            "value": "9",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mho4rh6f_06aeb89a-e824-4442-98e4-01e6f6d1cdeb"
+      },
+      {
+        "v": "16",
+        "name": "FUNC GetProductsGTRating",
+        "method": "GET",
+        "endpoint": "<<baseURL>>/GetProductsGTRating",
+        "params": [
+          {
+            "key": "rating",
+            "value": "4",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mho4rh6f_06aeb89a-e824-4442-98e4-01e6f6d1cdeb"
+      }
+    ],
+    "auth": {
+      "authType": "oauth-2",
+      "grantTypeInfo": {
+        "grantType": "CLIENT_CREDENTIALS",
+        "authEndpoint": "https://f398d9c2trial.authentication.us10.hana.ondemand.com/oauth/token",
+        "clientID": "sb-e9d519e9-3d8f-4df1-a38c-09faf29a051c!b526314|it-rt-f398d9c2trial!b26655",
+        "clientSecret": "7e94a551-9460-4d49-8797-b53a6218a7f0$8rXCPUFwwXEbWFgcVl-uAevd01GugUwRcLUVSWEBow0=",
+        "token": "eyJ0eXAiOiJKV1QiLCJqaWQiOiJzeFpvOENGYXJvUHhHclpJMTkwMW5jajdPUGxqWngxYThjZTd6TVpjbFIwPSIsImFsZyI6IlJTMjU2Iiwiamt1IjoiaHR0cHM6Ly9mMzk4ZDljMnRyaWFsLmF1dGhlbnRpY2F0aW9uLnVzMTAuaGFuYS5vbmRlbWFuZC5jb20vdG9rZW5fa2V5cyIsImtpZCI6ImRlZmF1bHQtand0LWtleS03MjZjNjEwMmI3In0.eyJzdWIiOiJzYi1lOWQ1MTllOS0zZDhmLTRkZjEtYTM4Yy0wOWZhZjI5YTA1MWMhYjUyNjMxNHxpdC1ydC1mMzk4ZDljMnRyaWFsIWIyNjY1NSIsImlzcyI6Imh0dHBzOi8vZjM5OGQ5YzJ0cmlhbC5hdXRoZW50aWNhdGlvbi51czEwLmhhbmEub25kZW1hbmQuY29tL29hdXRoL3Rva2VuIiwiYXV0aG9yaXRpZXMiOlsidWFhLnJlc291cmNlIiwiaXQtcnQtZjM5OGQ5YzJ0cmlhbCFiMjY2NTUuRVNCTWVzc2FnaW5nLnNlbmQiXSwiY2xpZW50X2lkIjoic2ItZTlkNTE5ZTktM2Q4Zi00ZGYxLWEzOGMtMDlmYWYyOWEwNTFjIWI1MjYzMTR8aXQtcnQtZjM5OGQ5YzJ0cmlhbCFiMjY2NTUiLCJhdWQiOlsidWFhIiwic2ItZTlkNTE5ZTktM2Q4Zi00ZGYxLWEzOGMtMDlmYWYyOWEwNTFjIWI1MjYzMTR8aXQtcnQtZjM5OGQ5YzJ0cmlhbCFiMjY2NTUiLCJpdC1ydC1mMzk4ZDljMnRyaWFsIWIyNjY1NS5FU0JNZXNzYWdpbmciXSwiZXh0X2F0dHIiOnsiZW5oYW5jZXIiOiJYU1VBQSIsInN1YmFjY291bnRpZCI6IjY0ODJhYTM0LWUyZGUtNDI1Ni05NWRkLTI1YTU2MzExMWNkZSIsInpkbiI6ImYzOThkOWMydHJpYWwiLCJzZXJ2aWNlaW5zdGFuY2VpZCI6ImU5ZDUxOWU5LTNkOGYtNGRmMS1hMzhjLTA5ZmFmMjlhMDUxYyJ9LCJ6aWQiOiI2NDgyYWEzNC1lMmRlLTQyNTYtOTVkZC0yNWE1NjMxMTFjZGUiLCJncmFudF90eXBlIjoiY2xpZW50X2NyZWRlbnRpYWxzIiwiYXpwIjoic2ItZTlkNTE5ZTktM2Q4Zi00ZGYxLWEzOGMtMDlmYWYyOWEwNTFjIWI1MjYzMTR8aXQtcnQtZjM5OGQ5YzJ0cmlhbCFiMjY2NTUiLCJzY29wZSI6WyJ1YWEucmVzb3VyY2UiLCJpdC1ydC1mMzk4ZDljMnRyaWFsIWIyNjY1NS5FU0JNZXNzYWdpbmcuc2VuZCJdLCJleHAiOjE3NjM3MDM3ODUsImlhdCI6MTc2MzcwMDE4NSwianRpIjoiODlmNGU0MDZmOTRjNGFhYmIzNGFhZWZiZWY2MDUyYjMiLCJyZXZfc2lnIjoiNDE1NDdlYWIiLCJjaWQiOiJzYi1lOWQ1MTllOS0zZDhmLTRkZjEtYTM4Yy0wOWZhZjI5YTA1MWMhYjUyNjMxNHxpdC1ydC1mMzk4ZDljMnRyaWFsIWIyNjY1NSJ9.JL67h6l620g4uIXDbxQRmZeZMVE_ei1x01TovkTEBQNmrgdor6riQ8oyHKVlf5uMnrfcdXybSBrG3Xqoebk8ba0pkTb6pneWALBvkmnfZpOvW5IDjHmDYi5xxk9SQzF-yCb83Ce-nzdMlKvzf5zkZbeRfrkVTKOIauYgIxcrnKKJnUbsTiLV6-Gv5FSRdP5171mjKt2G6NO0c88BK8WX_TsQ-KAc0cDAw2febrsbFqsTh0RrWUocda9ooXS9h-j59RY_WWaHxpihsS0Fppf_KkmkXE-1t9zwaFaImR2xwVY-BbXujV7BMNG2VyNh7feVuKPrO9TCiZGUiuQKb3DDsw",
+        "clientAuthentication": "IN_BODY",
+        "tokenRequestParams": [],
+        "refreshRequestParams": []
+      },
+      "addTo": "HEADERS",
+      "authActive": true
+    },
+    "headers": [],
+    "_ref_id": "coll_mgl4fm2h_afe3b881-4c02-4bba-ad48-1378eaa6f26e",
+    "variables": [
+      {
+        "key": "baseURL",
+        "currentValue": "",
+        "initialValue": "ROOT_URL_HERE",
+        "secret": false
+      },
+      {
+        "key": "CLIENT_ID",
+        "currentValue": "",
+        "initialValue": "",
+        "secret": true
+      },
+      {
+        "key": "CLIENT_SECRET",
+        "currentValue": "",
+        "initialValue": "",
+        "secret": true
+      },
+      {
+        "key": "AUTH_TOKEN_URL",
+        "currentValue": "",
+        "initialValue": "",
+        "secret": false
+      }
+    ],
+    "folders": []
+  },
+  {
+    "v": 10,
+    "name": "Public OData Service V2",
+    "requests": [
+      {
+        "v": "16",
+        "name": "Service Document",
+        "method": "GET",
+        "endpoint": "https://services.odata.org/V2/OData/OData.svc/",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgl1vpdv_f0685d5e-07f4-4164-8495-d39f09bb57ab"
+      },
+      {
+        "v": "16",
+        "name": "Service Metadata Document",
+        "method": "GET",
+        "endpoint": "https://services.odata.org/V2/OData/OData.svc/$metadata",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgl1vpdv_f0685d5e-07f4-4164-8495-d39f09bb57ab"
+      },
+      {
+        "v": "16",
+        "name": "QUERY filter",
+        "method": "GET",
+        "endpoint": "<<baseUrl>>/Products",
+        "params": [
+          {
+            "key": "$filter",
+            "value": "ID eq 1",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$select",
+            "value": "ID,Name,Price",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgkagoqd_f85c18eb-aecc-4087-afcd-7ded86639115"
+      },
+      {
+        "v": "16",
+        "name": "QUERY expand",
+        "method": "GET",
+        "endpoint": "<<baseUrl>>/Products",
+        "params": [
+          {
+            "key": "$expand",
+            "value": "Supplier",
+            "active": true,
+            "description": ""
+          },
+          {
+            "key": "$filter",
+            "value": "ID eq 7",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgkagoqd_f85c18eb-aecc-4087-afcd-7ded86639115"
+      },
+      {
+        "v": "16",
+        "name": "READ Product",
+        "method": "GET",
+        "endpoint": "<<baseUrl>>/Products(1)",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmyn9w5_f7d7c2e8-da87-45f5-829a-04f24c05265d"
+      },
+      {
+        "v": "16",
+        "name": "READ Product/Supplier",
+        "method": "GET",
+        "endpoint": "<<baseUrl>>/Products(1)/Supplier",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmyn9w5_f7d7c2e8-da87-45f5-829a-04f24c05265d"
+      },
+      {
+        "v": "16",
+        "name": "READ Supplier",
+        "method": "GET",
+        "endpoint": "<<baseUrl>>/Suppliers(1)",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mgmyn9w5_f7d7c2e8-da87-45f5-829a-04f24c05265d"
+      },
+      {
+        "v": "16",
+        "name": "CREATE (POST)",
+        "method": "POST",
+        "endpoint": "<<baseUrl>>/Products",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": "application/json",
+          "body": "{\n  \"ID\": 143,\n  \"Name\": \"Nuevo Producto\",\n  \"Description\": \"Descripción del nuevo producto\",\n  \"ReleaseDate\": \"2025-10-03T00:00:00\",\n  \"DiscontinuedDate\": null,\n  \"Rating\": 5,\n  \"Price\": \"199.99\"\n}\n"
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mi7zvid3_e039fb8c-260d-41a8-87d2-6db4ce02e5c7"
+      },
+      {
+        "v": "16",
+        "name": "QUERY (GET)",
+        "method": "GET",
+        "endpoint": "<<baseUrl>>/Products(1)",
+        "params": [
+          {
+            "key": "$select",
+            "value": "ID,Name,Description,Price",
+            "active": true,
+            "description": ""
+          }
+        ],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mi80bs7u_5cd817df-412f-4e35-b124-ff5dd97c4f10"
+      },
+      {
+        "v": "16",
+        "name": "DELETE (DEL)",
+        "method": "DELETE",
+        "endpoint": "<<baseUrl>>/Products(143)",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": null,
+          "body": null
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mi80uzr8_16fa8f23-d351-46e7-bddb-1e1d9cc2dea3"
+      },
+      {
+        "v": "16",
+        "name": "UPDATE (PUT)",
+        "method": "PUT",
+        "endpoint": "<<baseUrl>>/Products(143)",
+        "params": [],
+        "headers": [],
+        "preRequestScript": "",
+        "testScript": "",
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "body": {
+          "contentType": "application/json",
+          "body": "{ \"ID\": 143, \"Name\": \"----NEW NAME-----\", \"Description\": \"Descripción del nuevo producto\",\n  \"ReleaseDate\": \"2025-10-03T00:00:00\", \"DiscontinuedDate\": null, \"Rating\": 5, \"Price\": \"199.99\" }"
+        },
+        "requestVariables": [],
+        "responses": {},
+        "_ref_id": "req_mi818hdy_1812bc58-6188-43e0-9467-a0908fd93c7b"
+      }
+    ],
+    "auth": {
+      "authType": "none",
+      "authActive": true
+    },
+    "headers": [],
+    "_ref_id": "coll_mgmfsmni_fdf81203-1c5f-43bc-a09b-6951823d3d3c",
+    "variables": [
+      {
+        "key": "baseUrl",
+        "initialValue": "https://services.odata.org/V2/(S(kuztzqw05wtmnx5qdvrvgyqq))/OData/OData.svc",
+        "currentValue": "",
+        "secret": false
+      }
+    ],
+    "folders": []
+  }
+]

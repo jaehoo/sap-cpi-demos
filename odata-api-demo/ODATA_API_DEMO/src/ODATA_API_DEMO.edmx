@@ -1,0 +1,57 @@
+<edmx:Edmx
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+    xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+    <edmx:DataServices
+        xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+        <Schema
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="S1">
+            <EntityContainer Name="EC1" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="ProductSet" EntityType="S1.Product"></EntitySet>
+                <EntitySet Name="SupplierSet" EntityType="S1.Supplier"></EntitySet>
+                <!-- Add association here -->
+                <AssociationSet Name="Products_Supplier_Suppliers" Association="S1.Product_Supplier_Supplier_Products">
+                    <End Role="Product_Supplier" EntitySet="ProductSet"/>
+                    <End Role="Supplier_Products" EntitySet="SupplierSet"/>
+                </AssociationSet>
+                <FunctionImport Name="GetProductsGTRating" EntitySet="ProductSet" ReturnType="Collection(S1.Product)" m:HttpMethod="GET">
+                    <Parameter Name="rating" Type="Edm.Int32" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="CalculateDiscount" ReturnType="Edm.String" m:HttpMethod="GET">
+                    <Parameter Name="ProductID" Type="Edm.Int32" Mode="In"/>
+                    <Parameter Name="Quantity" Type="Edm.Int32" Mode="In"/>
+                </FunctionImport>
+            </EntityContainer>
+            <EntityType Name="Product">
+                <Documentation/>
+                <Key>
+                    <PropertyRef Name="ID"></PropertyRef>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"></Property>
+                <Property Name="Name" Type="Edm.String" Nullable="true"></Property>
+                <Property Name="Description" Type="Edm.String" Nullable="true"></Property>
+                <Property Name="ReleaseDate" Type="Edm.DateTime" Nullable="true"></Property>
+                <Property Name="DiscontinuedDate" Type="Edm.DateTime" Nullable="true"></Property>
+                <Property Name="Rating" Type="Edm.Int32" Nullable="true"></Property>
+                <Property Name="Price" Type="Edm.Decimal" Nullable="true"></Property>
+                <!-- Add Prodcut navigation prop here -->
+                <NavigationProperty Name="Supplier" Relationship="S1.Product_Supplier_Supplier_Products" FromRole="Product_Supplier" ToRole="Supplier_Products"/>
+            </EntityType>
+            <EntityType Name="Supplier">
+                <Documentation/>
+                <Key>
+                    <PropertyRef Name="ID"></PropertyRef>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"></Property>
+                <Property Name="Name" Type="Edm.String" Nullable="true"></Property>
+                <Property Name="Concurrency" Type="Edm.Int32" Nullable="true"></Property>
+                <!-- Add Supplier navigation prop here -->
+                <NavigationProperty Name="Products" Relationship="S1.Product_Supplier_Supplier_Products" FromRole="Supplier_Products" ToRole="Product_Supplier"/>
+            </EntityType>
+            <!-- Add relationship here-->
+            <Association Name="Product_Supplier_Supplier_Products">
+                <End Role="Product_Supplier" Type="S1.Product" Multiplicity="*"/>
+                <End Role="Supplier_Products" Type="S1.Supplier" Multiplicity="0..1"/>
+            </Association>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

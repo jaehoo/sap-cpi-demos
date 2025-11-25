@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+	<edmx:DataServices m:DataServiceVersion="2.0" m:MaxDataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+		<Schema Namespace="ODataDemo" xmlns="http://schemas.microsoft.com/ado/2007/05/edm">
+			<EntityType Name="Product">
+				<Key>
+					<PropertyRef Name="ID"/>
+				</Key>
+				<Property Name="ID" Nullable="false" Type="Edm.Int32"/>
+				<Property Name="Name" Type="Edm.String" m:FC_ContentKind="text" m:FC_KeepInContent="false" m:FC_TargetPath="SyndicationTitle"/>
+				<Property Name="Description" Type="Edm.String" m:FC_ContentKind="text" m:FC_KeepInContent="false" m:FC_TargetPath="SyndicationSummary"/>
+				<Property Name="ReleaseDate" Nullable="false" Type="Edm.DateTime"/>
+				<Property Name="DiscontinuedDate" Type="Edm.DateTime"/>
+				<Property Name="Rating" Nullable="false" Type="Edm.Int32"/>
+				<Property Name="Price" Nullable="false" Type="Edm.Decimal"/>
+				<NavigationProperty FromRole="Product_Category" Name="Category" Relationship="ODataDemo.Product_Category_Category_Products" ToRole="Category_Products"/>
+				<NavigationProperty FromRole="Product_Supplier" Name="Supplier" Relationship="ODataDemo.Product_Supplier_Supplier_Products" ToRole="Supplier_Products"/>
+			</EntityType>
+			<EntityType Name="Category">
+				<Key>
+					<PropertyRef Name="ID"/>
+				</Key>
+				<Property Name="ID" Nullable="false" Type="Edm.Int32"/>
+				<Property Name="Name" Type="Edm.String" m:FC_ContentKind="text" m:FC_KeepInContent="true" m:FC_TargetPath="SyndicationTitle"/>
+				<NavigationProperty FromRole="Category_Products" Name="Products" Relationship="ODataDemo.Product_Category_Category_Products" ToRole="Product_Category"/>
+			</EntityType>
+			<EntityType Name="Supplier">
+				<Key>
+					<PropertyRef Name="ID"/>
+				</Key>
+				<Property Name="ID" Nullable="false" Type="Edm.Int32"/>
+				<Property Name="Name" Type="Edm.String" m:FC_ContentKind="text" m:FC_KeepInContent="true" m:FC_TargetPath="SyndicationTitle"/>
+				<Property Name="Address" Nullable="false" Type="ODataDemo.Address"/>
+				<Property ConcurrencyMode="Fixed" Name="Concurrency" Nullable="false" Type="Edm.Int32"/>
+				<NavigationProperty FromRole="Supplier_Products" Name="Products" Relationship="ODataDemo.Product_Supplier_Supplier_Products" ToRole="Product_Supplier"/>
+			</EntityType>
+			<ComplexType Name="Address">
+				<Property Name="Street" Type="Edm.String"/>
+				<Property Name="City" Type="Edm.String"/>
+				<Property Name="State" Type="Edm.String"/>
+				<Property Name="ZipCode" Type="Edm.String"/>
+				<Property Name="Country" Type="Edm.String"/>
+			</ComplexType>
+			<Association Name="Product_Category_Category_Products">
+				<End Multiplicity="0..1" Role="Category_Products" Type="ODataDemo.Category"/>
+				<End Multiplicity="*" Role="Product_Category" Type="ODataDemo.Product"/>
+			</Association>
+			<Association Name="Product_Supplier_Supplier_Products">
+				<End Multiplicity="0..1" Role="Supplier_Products" Type="ODataDemo.Supplier"/>
+				<End Multiplicity="*" Role="Product_Supplier" Type="ODataDemo.Product"/>
+			</Association>
+			<EntityContainer Name="DemoService" m:IsDefaultEntityContainer="true">
+				<EntitySet EntityType="ODataDemo.Product" Name="Products"/>
+				<EntitySet EntityType="ODataDemo.Category" Name="Categories"/>
+				<EntitySet EntityType="ODataDemo.Supplier" Name="Suppliers"/>
+				<FunctionImport EntitySet="Products" Name="GetProductsByRating" ReturnType="Collection(ODataDemo.Product)" m:HttpMethod="GET">
+					<Parameter Name="rating" Type="Edm.Int32"/>
+				</FunctionImport>
+				<AssociationSet Association="ODataDemo.Product_Category_Category_Products" Name="Products_Category_Categories">
+					<End EntitySet="Products" Role="Product_Category"/>
+					<End EntitySet="Categories" Role="Category_Products"/>
+				</AssociationSet>
+				<AssociationSet Association="ODataDemo.Product_Supplier_Supplier_Products" Name="Products_Supplier_Suppliers">
+					<End EntitySet="Products" Role="Product_Supplier"/>
+					<End EntitySet="Suppliers" Role="Supplier_Products"/>
+				</AssociationSet>
+			</EntityContainer>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
